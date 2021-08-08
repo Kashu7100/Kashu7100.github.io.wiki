@@ -1,3 +1,3 @@
-# Home
+# Notes
 
-[ssh configs](wiki/SSH-Configs)
+### [ssh configs](wiki/SSH-Configs)
