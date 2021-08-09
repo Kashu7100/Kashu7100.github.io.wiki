@@ -10,7 +10,7 @@ docker run [options] [image:tag]
 | --gpus all/gpuid | アクセス可能なGPUを選ぶ | docker run --gpus all pytorch/pytorch                 |
 | -v host_path:container_path | ディレクトリの共有     | docker run -v /c/Users/src:/var/www/html httpd        |
 | -p host:cont  | ポートフォワーディング | docker run -d -p 8888:8888 -p 6006:6006 pytorch/pytorch  |
-| --ipc host    | メモリをホストと共有する     | docker run -it --add-host=test.com:192.168.1.1 centos |
+| --ipc host    | メモリをホストと共有する     | docker run -it --ipc host centos |
 | -d            | バッググラウンド実行   | docker run -d centos                                  |
 | -e            | 環境変数を設定         | docker run -it -e foo=bar centos /bin/bash            |
 | --env-file    | 環境変数リストから設定 | docker run -it --env-file=env_list centos /bin/bash   |
