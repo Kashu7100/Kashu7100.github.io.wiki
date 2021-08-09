@@ -8,4 +8,6 @@
 
 ## Notes
 
+### [docker](wiki/docker)
 ### [ssh configs](wiki/ssh)
+### [tmux](wiki/tmux)
