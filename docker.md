@@ -1,3 +1,16 @@
+pytorch example
+```
+docker pull pytorch/pytorch
+```
+check gpu availability
+```
+docker run --gpus all pytorch/pytorch nvidia-smi
+```
+list installed packages
+```
+docker run --gpus all -it pytorch/pytorch:latest bash
+```
+
 ### run 
 
 ```
