@@ -8,4 +8,4 @@
 
 ## Notes
 
-### [ssh configs](wiki/SSH-Configs)
+### [ssh configs](wiki/ssh)
