@@ -51,3 +51,6 @@ docker build -f /path/to/Dockerfile
 | コンテナ起動時に実行するコマンド | CMD        | CMD ["service","httpd","start"]         |
 | カレントディレクトリを指定       | WORKDIR    | WORKDIR /var/www/html                   |
 | ボリューム指定                   | VOLUME     | VOLUME /var/log/httpd                   |
+
+### reference
+* https://qiita.com/wMETAw/items/34ba5c980e2a38e548db#コンテナの生成起動
