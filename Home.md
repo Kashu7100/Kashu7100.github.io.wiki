@@ -4,6 +4,13 @@ VS Code development addons:
 1. develop directly on a server ([Remote Development using SSH](https://code.visualstudio.com/docs/remote/ssh)): no backup
 2. develop on a local machine and share with the server (SFTP): automatically syncs on saving (can take a backup)
 
+## Writing
+### get Arxiv bibtex
+use [arxiv2bib](https://github.com/nathangrigg/arxiv2bib)
+```
+arxiv2bib 1001.1001
+```
+
 ## Notes
 ### [docker](wiki/docker)
 ### [ssh configs](wiki/ssh)
