@@ -11,6 +11,12 @@ grep -nr 'your_string*' .
 .              Directory for search (current directory)
 ```
 
+### create symlink of all files in a directory to another
+create symlinks from `/foo/*` to `/bar/*`
+```
+cd /bar
+cp --symbolic-link /foo/* .
+```
 
 ### move all files with the same extension to another folder
 
