@@ -11,6 +11,11 @@ grep -nr 'your_string*' .
 .              Directory for search (current directory)
 ```
 
+### count contents in a directory
+```
+ls | wc -l
+```
+
 ### create symlink of all files in a directory to another
 create symlinks from `/foo/*` to `/bar/*`
 ```
