@@ -9,6 +9,10 @@ VS Code development addons:
 * disable CUDA (make sure the code runs on CPU)
 
 ## Writing
+### math equations
+* [Mathpix Snip](https://mathpix.com/): get latex equation from a screenshot
+
+
 ### get Arxiv bibtex
 use [arxiv2bib](https://github.com/nathangrigg/arxiv2bib)
 ```
