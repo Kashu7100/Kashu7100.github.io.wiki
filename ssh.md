@@ -22,16 +22,24 @@ Going through one host (hoge1) to reach another server (hoge2)
 ```
 Host host1
   HostName hoge1.com
-  User usr_name
+  User [user]
   IdentityFile ~/.ssh/id_rsa
 
 Host host2
   HostName hoge2.com
-  User usr_name
+  User [user]
   IdentityFile ~/.ssh/id_rsa
   ProxyCommand ssh host1 -W %h:%p
 ```
 
+```
+Host abci
+  HostName es
+  User [user]
+  IdentityFile ~/.ssh/id_rsa
+  ProxyCommand ssh -i [pass] -W %h:%p %r@as.abci.ai
+  ServerAliveInterval 15
+```
 ## sshfs
 A network filesystem client to connect to SSH servers 
 
