@@ -31,3 +31,9 @@ Host host2
   IdentityFile ~/.ssh/id_rsa
   ProxyCommand ssh host1 -W %h:%p
 ```
+
+## sshfs
+A network filesystem client to connect to SSH servers 
+
+* [linux](https://github.com/libfuse/sshfs)
+* [windows](https://github.com/billziss-gh/sshfs-win)
