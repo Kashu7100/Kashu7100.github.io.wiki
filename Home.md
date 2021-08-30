@@ -19,6 +19,9 @@ use [arxiv2bib](https://github.com/nathangrigg/arxiv2bib)
 arxiv2bib 1001.1001
 ```
 
+### Reference Sites
+[arxiv-sanity](http://www.arxiv-sanity.com/)
+
 ## Notes
 ### [docker](wiki/docker)
 ### [ssh configs](wiki/ssh)
