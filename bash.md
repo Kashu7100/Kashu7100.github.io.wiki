@@ -28,3 +28,11 @@ cp --symbolic-link /foo/* .
 ```
 find /path/to/folder -name *.extension -exec mv "{}" "/new/folder/path" ";"
 ```
+
+### convert video to mp4
+
+```
+for i in "$1"/*.mkv; do
+    ffmpeg -i "$i" -c:a aac "${i%.*}.mp4"
+done
+```
