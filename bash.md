@@ -16,6 +16,11 @@ grep -nr 'your_string*' .
 ls | wc -l
 ```
 
+### Get directory size
+```
+du -hs /path/to/directory
+```
+
 ### create symlink of all files in a directory to another
 create symlinks from `/foo/*` to `/bar/*`
 ```
