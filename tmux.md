@@ -34,3 +34,6 @@ tmux kill-ses -t name
 ```
 setw -g mouse on
 ```
+
+### select client window
+press `CTRL-B` + `SHIFT-D` to choose which client you want to detach from the session. 
