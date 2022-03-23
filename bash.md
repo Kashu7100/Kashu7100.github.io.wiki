@@ -49,6 +49,10 @@ done
 ```
 
 ## Shell Script
+### command line arg
+```
+```
+
 ### for loop
 loop for int `..STEP` is optional
 ```
