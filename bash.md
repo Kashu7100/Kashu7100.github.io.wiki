@@ -47,3 +47,37 @@ for i in "$1"/*.mkv; do
     ffmpeg -i "$i" -c:a aac "${i%.*}.mp4"
 done
 ```
+
+## Shell Script
+### for loop
+loop for int `..STEP` is optional
+```
+for i in {START..END..STEP}
+do
+   echo "Welcome $i times"
+done
+```
+
+loop for float
+```
+for i in $(seq START STEP END)
+do
+     echo $i
+done
+```
+
+A representative three-expression example:
+```
+for (( c=1; c<=5; c++ ))
+do  
+   echo "Welcome $c times"
+done
+```
+
+Following shell script will go though all files stored in /etc directory.
+```
+for file in /etc/*
+do
+   echo $file
+done
+```
