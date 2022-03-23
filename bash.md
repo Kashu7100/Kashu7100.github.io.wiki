@@ -51,6 +51,12 @@ done
 ## Shell Script
 ### command line arg
 ```
+VARIABLE="${1:-$DEFAULTVALUE}"
+```
+
+### horizontal line
+```
+printf '%*s\n' "${COLUMNS:-$(tput cols)}" '' | tr ' ' -
 ```
 
 ### for loop
