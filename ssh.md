@@ -45,3 +45,11 @@ A network filesystem client to connect to SSH servers
 
 * [linux](https://github.com/libfuse/sshfs)
 * [windows](https://github.com/billziss-gh/sshfs-win)
+
+## scp
+
+Something I use fairly often when there is no connection possible between the two servers
+```bash
+scp -3 user@server1:/path/to/file user@server2:/path/to/file
+```
+* -3 Copies between two remote hosts are transferred through the localhost. Without this option, the data is copied directly between the two remote hosts. Note that this option disables the progress meter.
