@@ -11,15 +11,15 @@ grep -nr 'your_string*' .
 .              Directory for search (current directory)
 ```
 
+### count contents in a directory
+```
+ls | wc -l
+```
+
 ### set CUDA visible device
 
 ```
 export CUDA_VISIBLE_DEVICES=0,1
-```
-
-### count contents in a directory
-```
-ls | wc -l
 ```
 
 ### Get directory size
