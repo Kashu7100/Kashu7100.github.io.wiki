@@ -40,11 +40,6 @@ Host abci
   ProxyCommand ssh -i [pass] -W %h:%p %r@as.abci.ai
   ServerAliveInterval 15
 ```
-## sshfs
-A network filesystem client to connect to SSH servers 
-
-* [linux](https://github.com/libfuse/sshfs)
-* [windows](https://github.com/billziss-gh/sshfs-win)
 
 ## scp
 
@@ -53,3 +48,25 @@ Something I use fairly often when there is no connection possible between the tw
 scp -3 user@server1:/path/to/file user@server2:/path/to/file
 ```
 * -3 Copies between two remote hosts are transferred through the localhost. Without this option, the data is copied directly between the two remote hosts. Note that this option disables the progress meter.
+
+## sftp
+connect to host
+```
+sftp [host]
+```
+
+### transfer local to host
+```
+put -r /path/to/folder
+```
+
+### transfer host to local
+```
+get -r /path/to/folder
+```
+
+## sshfs
+A network filesystem client to connect to SSH servers 
+
+* [linux](https://github.com/libfuse/sshfs)
+* [windows](https://github.com/billziss-gh/sshfs-win)
