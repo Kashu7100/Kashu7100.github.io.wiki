@@ -16,13 +16,7 @@ grep -nr 'your_string*' .
 ls | wc -l
 ```
 
-### set CUDA visible device
-
-```
-export CUDA_VISIBLE_DEVICES=0,1
-```
-
-### Get directory size
+### get directory size
 ```
 du -hs /path/to/directory
 ```
@@ -48,7 +42,13 @@ for i in "$1"/*.mkv; do
 done
 ```
 
-## Shell Script
+### set CUDA visible device
+
+```
+export CUDA_VISIBLE_DEVICES=0,1
+```
+
+## Shell Scripting
 ### command line arg
 ```
 VARIABLE="${1:-$DEFAULTVALUE}"
