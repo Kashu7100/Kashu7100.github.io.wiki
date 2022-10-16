@@ -6,8 +6,8 @@ grep -nr 'your_string*' .
 
 ```
 -n             Show relative line number in the file
-'your_string*' String for search, followed by a wildcard character
 -r             Recursively search subdirectories listed
+'your_string*' String for search, followed by a wildcard character
 .              Directory for search (current directory)
 ```
 
@@ -49,11 +49,13 @@ export CUDA_VISIBLE_DEVICES=0,1
 ```
 
 ## Shell Scripting
-### command line arg
+### command line arguments
+
+* command line arg
 ```
 VARIABLE="${1:-$DEFAULTVALUE}"
 ```
-### named args
+* named args
 ```
 while [ $# -gt 0 ]; do
    if [[ $1 == *"--"* ]]; then
@@ -65,7 +67,8 @@ done
 ```
 pass it like `--p_out /some/path --arg_1 5` and then in the script you can use `$arg_1` and `$p_out`.
 
-### horizontal line
+### formatting
+* horizontal line
 ```
 printf '%*s\n' "${COLUMNS:-$(tput cols)}" '' | tr ' ' -
 ```
