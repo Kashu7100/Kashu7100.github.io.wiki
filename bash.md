@@ -53,6 +53,17 @@ export CUDA_VISIBLE_DEVICES=0,1
 ```
 VARIABLE="${1:-$DEFAULTVALUE}"
 ```
+### named args
+```
+while [ $# -gt 0 ]; do
+   if [[ $1 == *"--"* ]]; then
+        v="${1/--/}"
+        declare $v="$2"
+   fi
+  shift
+done
+```
+pass it like `--p_out /some/path --arg_1 5` and then in the script you can use `$arg_1` and `$p_out`.
 
 ### horizontal line
 ```
