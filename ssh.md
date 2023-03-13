@@ -42,6 +42,9 @@ Host abci
   ServerAliveInterval 15
 ```
 
+### VS code extension
+- [Remote - SSH](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-ssh): Open any folder on a remote machine using SSH.
+
 ## scp
 
 Something I use fairly often when there is no connection possible between the two servers
