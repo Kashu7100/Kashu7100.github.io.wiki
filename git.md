@@ -1,37 +1,30 @@
 ## Why use Git in research? 
-To enable collaboration and track contributions: 
-* acts as a remote back-up
-  * it’s always possible to go back in time
-  * revert to a previous version
-* facilitates transparency
-  * we know who to ask if we have questions later on
-* facilitates project management
-  * facilitates sharing and collaboration 
-  * see exactly who wrote what on a particular day
+To enable collaboration and track contributions, it's important to have a system in place that allows for **remote backups** and **the ability to revert to previous versions**. This not only ensures that no work is lost but also provides a sense of security for those involved in the project. Additionally, a collaborative system that facilitates transparency is crucial as it allows everyone to see who contributed what and when making it easier to ask questions or follow up on certain aspects of the project. Furthermore, such a system facilitates project management by providing a platform for sharing and collaboration, which in turn leads to increased efficiency and productivity. By having the ability to see exactly who wrote what on a particular day, everyone involved in the project can stay up-to-date and work together toward achieving their goals.
 
-## A successful Git branching model
+## A Git branching model
 A successful git branching model introduced in [[1](https://meltingrabbit.com/blog/article/2020052701/)] utilizes two types of branches with unlimited and limited lifetime:
 
-**The main branches**: `master` and `develop`.
-
+**The main branches**: `main` and `develop`.
 **Supporting branches**: `feature`, `release`, or `hotfix`  branches.
 
-## Feature branch
+### Using feature branch
 
-Used to develop new features for the future release. 
+The feature branch is used to develop new features for future releases. 
 
 * when starting work on a new feature, branch off from the `develop` branch.
-
   ```bash
-  git checkout -b new_feature develop
+  git checkout -b feat/new_feature develop
+  (add new feature / test new feature)
+  git add . 
+  git commit -m "new feature"
   ```
 
-* finished features may be merged into the `develop` branch to add them to the upcoming release:
+* finished features may be merged into the `develop` branch as:
 
   ```bash
   git checkout develop
-  git merge --no-ff new_feature # do not fast-forward
-  git branch -d new_feature # deleted brach new_feature
+  git merge --no-ff feat/new_feature # do not fast-forward
+  git branch -d feat/new_feature # deleted brach new_feature
   git push origin develop
   ```
 
