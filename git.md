@@ -5,6 +5,7 @@ To enable collaboration and track contributions, it's important to have a system
 A successful git branching model introduced in [[1](https://meltingrabbit.com/blog/article/2020052701/)] utilizes two types of branches with unlimited and limited lifetime:
 
 **The main branches**: `main` and `develop`.
+
 **Supporting branches**: `feature`, `release`, or `hotfix`  branches.
 
 ### Using feature branch
@@ -28,7 +29,19 @@ The feature branch is used to develop new features for future releases.
   git push origin develop
   ```
 
+## Logging with the commit hash 
+It is good practice to keep track of the performance of the network associated with the commit hash. We can obtain the current commit hash from the Python using following code: 
+```python
+def get_git_revision_short_hash() -> str:
+    import subprocess
+    return subprocess.check_output(['git', 'rev-parse', '--short', 'HEAD']).decode('ascii').strip()
+```
+
 ## Settings
+### Extensions in VS code
+- [Git Graph](https://marketplace.visualstudio.com/items?itemName=mhutchie.git-graph): View a Git Graph of your repository, and perform Git actions from the graph.
+- [Git History](https://marketplace.visualstudio.com/items?itemName=donjayamanne.githistory): View git log, file history, compare branches or commits
+
 ### save username and password in git
 > This method saves the credentials in **plaintext** on your PC's disk.
 run
