@@ -1,11 +1,12 @@
-## generate private and public keys
+## setting up
+### generate private and public keys
 ```
 ssh-keygen
 ```
 
 `id_rsa` is the private key and `id_rsa.pub` is the public key.
 
-## copy the public key to the remote server
+### copy the public key to the remote server
 * Linux shell
 ```
 ssh-copy-id usr_name@host
@@ -16,7 +17,7 @@ ssh-copy-id usr_name@host
 type $env:USERPROFILE\.ssh\id_rsa.pub | ssh host "cat >> .ssh/authorized_keys"
 ```
 
-## ssh config
+### ssh config
 Going through one host (hoge1) to reach another server (hoge2)
 
 ```
