@@ -29,6 +29,12 @@ The feature branch is used to develop new features for future releases.
   git push origin develop
   ```
 
+* if you need to merge the specific commit with your branch, run the `git cherry-pick` command:
+  ```bash
+  git cherry-pick <sha1-commit-hash>  
+  ```
+
+
 ## Logging with the commit hash 
 It is good practice to keep track of the performance of the network associated with the commit hash. We can obtain the current commit hash from the Python using following code: 
 ```python
