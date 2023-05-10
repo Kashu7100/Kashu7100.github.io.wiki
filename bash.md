@@ -1,3 +1,9 @@
+### get ip address 
+
+```bash
+hostname -I | cut -d' ' -f1
+```
+
 ### grep phrase in files in a directory
 
 ```
