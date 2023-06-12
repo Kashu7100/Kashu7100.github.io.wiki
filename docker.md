@@ -11,6 +11,10 @@ list installed packages
 docker run --gpus all -it pytorch/pytorch:latest bash
 ```
 
+```
+docker rm  $(docker ps -q -a)
+```
+
 ### run 
 
 ```
