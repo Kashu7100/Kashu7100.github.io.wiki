@@ -1,4 +1,4 @@
-<details open>
+<details close>
 <summary><h2>SSH Setup Guide</h2></summary>
 
 Secure Shell (SSH) is a cryptographic network protocol used for secure communication between a client and a server. Here's a brief guide on how to set up SSH.
