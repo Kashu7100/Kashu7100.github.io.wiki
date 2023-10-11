@@ -1,4 +1,4 @@
-## Compress a PDF
+# Compress a PDF
 
 To compress a PDF file in Ubuntu, you can use the `ghostscript` command, which is a powerful tool for working with PDFs. If you don’t have it installed yet, you can install it using the following command:
 
