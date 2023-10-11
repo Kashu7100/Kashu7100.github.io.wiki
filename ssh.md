@@ -1,33 +1,59 @@
 <details open>
-<summary><h2>Setting up</h2></summary>
+<summary><h2>SSH Setup Guide</h2></summary>
 
-### 1. generate private and public keys
-```
+Secure Shell (SSH) is a cryptographic network protocol used for secure communication between a client and a server. Here's a brief guide on how to set up SSH.
+
+## 1. Generating SSH Keys
+
+SSH keys are a pair of cryptographic keys that can be used to authenticate to an SSH server as an alternative to password-based logins. A private key, which is secret, and a public key, which is shared.
+
+### Command
+
+```shell
 ssh-keygen
 ```
 
-`id_rsa` is the private key and `id_rsa.pub` is the public key.
+### Details
 
-### 2. copy the public key to the remote server
-* Linux shell
-```
-ssh-copy-id usr_name@host
+- `id_rsa`: Your private key.
+- `id_rsa.pub`: Your public key.
+
+- Always keep your private key (`id_rsa`) secure and never share it.
+- Ensure that the SSH key permissions are secure. Your private key should be readable/writable only by the user, and the public key can be readable by others.
+- The SSH config file should be well secured, as it contains sensitive connection details.
+
+## 2. Copying the Public Key to the Remote Server
+
+Once the SSH Key has been generated, the next step is to place the public key on the virtual server that we want to use.
+
+### For Linux Shell
+
+```shell
+ssh-copy-id [user_name]@[host]
 ```
 
-* Windows Powershell
-```
-type $env:USERPROFILE\.ssh\id_rsa.pub | ssh host "cat >> .ssh/authorized_keys"
+### For Windows Powershell
+
+```powershell
+type $env:USERPROFILE\.ssh\id_rsa.pub | ssh [host] "cat >> .ssh/authorized_keys"
 ```
 
-### 3. create ssh config
-Going through one host (hoge1) to reach another server (hoge2)
+## 3. Creating SSH Config
 
-```
+You can create an SSH config file to make it easier to connect to your remote servers. The SSH config file allows you to define specific settings, usernames, and keys to use when connecting to a specific server.
+
+### Example 1: Simple Host Configuration
+
+```shell
 Host host1
   HostName hoge1.com
   User [user]
   IdentityFile ~/.ssh/id_rsa
+```
 
+### Example 2: Connecting Through a Proxy Host
+
+```shell
 Host host2
   HostName hoge2.com
   User [user]
@@ -35,7 +61,9 @@ Host host2
   ProxyCommand ssh host1 -W %h:%p
 ```
 
-```
+### Example 3: With Additional Options for ABCI
+
+```shell
 Host abci
   HostName es
   User [user]
@@ -44,8 +72,16 @@ Host abci
   ServerAliveInterval 15
 ```
 
-### VS code extension
-- [Remote - SSH](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-ssh): Open any folder on a remote machine using SSH.
+## 4. Useful VS Code Extension for SSH
+
+### Remote - SSH
+
+The [Remote - SSH](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-ssh) extension in Visual Studio Code allows you to open any folder on a remote machine using SSH and work with it as if it were local.
+
+### Key Features
+
+- Edit, write, and debug code on a remote machine.
+- Work on your local machine and build/test your code in a remote environment.
 
 
 </details>
