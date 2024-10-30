@@ -13,3 +13,10 @@ singularity pull docker://tensorflow/tensorflow:latest-gpu
 # Run the image
 singularity run --nv tensorflow_latest-gpu.sif
 ```
+
+## Setup
+### Conda
+
+```bash
+wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
+```
