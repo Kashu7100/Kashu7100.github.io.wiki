@@ -4,3 +4,12 @@ for debug and environment setup purpose
 ```bash
 srun --time=24:00:00 --gres=gpu:A6000:1 --mem=32G --partition=debug --pty bash -i -l
 ```
+
+## Singularity
+
+```bash
+# Pull the image from docker hub
+singularity pull docker://tensorflow/tensorflow:latest-gpu
+# Run the image
+singularity run --nv tensorflow_latest-gpu.sif
+```
