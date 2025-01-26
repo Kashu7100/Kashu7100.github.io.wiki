@@ -1,3 +1,9 @@
+## Connecting to a Compute Node
+
+```bash
+ssh -X -J babel <user>@babel-X-XX
+```
+
 ## Interactive Job
 for debug and environment setup purpose
 
