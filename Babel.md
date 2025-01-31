@@ -15,7 +15,9 @@ srun --time=24:00:00 --gres=gpu:A6000:1 --mem=32G --partition=debug --pty bash -
 alias gpu="python /opt/cluster_tools/babel_contrib/tir_tool/gpu.py"
 function run {
     local _gpu=${1:-"A6000"}
-    srun --gres=gpu:$_gpu:1 --mem=32GB --time=10:00:00 --partition=debug --pty bash -i -l
+    shift  # Shift the arguments so $@ only contains additional options
+    echo "Executing: srun --gres=gpu:${_gpu}:1 --mem=10GB --time=5:00:00 --partition=debug --pty bash -i -l"
+    srun --gres=gpu:${_gpu}:1 --mem=10GB --time=5:00:00 --partition=debug --pty bash -i -l "$@"
 }
 ```
 
