@@ -8,7 +8,7 @@ ssh -X -J babel <user>@babel-X-XX
 for debug and environment setup purpose
 
 ```bash
-srun --time=24:00:00 --gres=gpu:A6000:1 --mem=32G --partition=debug --pty bash -i -l
+srun --gres=gpu:A6000:1 --mem=10GB --time=5:00:00 --partition=debug --pty bash -i -l
 ```
 
 ```bash
