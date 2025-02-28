@@ -4,6 +4,12 @@
 ssh -X -J babel <user>@babel-X-XX
 ```
 
+## Conda
+
+```bash
+wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
+```
+
 ## Interactive Job
 for debug and environment setup purpose
 
