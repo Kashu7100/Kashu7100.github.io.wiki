@@ -1,7 +1,6 @@
 ```
-cd $HOME
-wget https://sdk.lunarg.com/sdk/download/1.3.268.0/linux/vulkan-sdk.tar.gz
-tar -xJf vulkan-sdk.tar.gz
-mv 1.3.268.0 vulkan-sdk
-rm vulkan-sdk.tar.gz
+export LD_LIBRARY_PATH=/usr/lib64:$LD_LIBRARY_PATH
+export Vulkan_LIBRARY=/usr/lib64/libvulkan.so
+export Vulkan_INCLUDE_DIR=/usr/include
+
 ```
