@@ -50,7 +50,7 @@ pip install --user "pybind11[global]"
 ```bash
 mkdir -p $HOME/local/src
 cd $HOME/local/src
-wget http://mirrors.kernel.org/linux/utils/util-linux/v2.36/util-linux-2.36.2.tar.gz
+https://www.kernel.org/pub/linux/utils/util-linux/v2.36/util-linux-2.36.2.tar.gz
 tar -xzf util-linux-2.36.2.tar.gz
 cd util-linux-2.36.2
 
