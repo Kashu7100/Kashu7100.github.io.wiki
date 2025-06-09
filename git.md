@@ -34,6 +34,20 @@ The feature branch is used to develop new features for future releases.
   git cherry-pick <sha1-commit-hash>  
   ```
 
+## Pulling a Pull Request Branch into Your Local Fork
+1. Configure the Upstream Repository
+```bash
+git remote add upstream [URL_OF_ORIGINAL_REPO]
+git remote -v # verify that the upstream remote has been added successfully
+```
+2. Fetch the Pull Request Data
+```bash 
+git fetch upstream pull/[PR_ID]/head:[LOCAL_BRANCH_NAME]
+```
+
+
+
+
 
 ## Logging with the commit hash 
 It is good practice to keep track of the performance of the network associated with the commit hash. We can obtain the current commit hash from the Python using following code: 
@@ -42,6 +56,8 @@ def get_git_revision_short_hash() -> str:
     import subprocess
     return subprocess.check_output(['git', 'rev-parse', '--short', 'HEAD']).decode('ascii').strip()
 ```
+
+
 
 ## Settings
 ### Extensions in VS code
