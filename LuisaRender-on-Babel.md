@@ -5,6 +5,12 @@ conda create -n luisa_render python=3.11
 conda activate luisa_render
 ```
 
+load cuda
+```
+module avail # check for available module
+module load cuda-12.1
+```
+
 * GCC and G++ Installation
 ```bash
 mkdir -p $HOME/local
