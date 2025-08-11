@@ -108,5 +108,6 @@ cmake -S .. -B . \
  -D LibUUID_INCLUDE_DIR=$HOME/local/include \
  -DVulkan_INCLUDE_DIR=/usr/include \
  -DVulkan_LIBRARY=/usr/lib64/libvulkan.so
+
 cmake --build . -j$(nproc)
 ```
