@@ -71,3 +71,138 @@ run
 git config --global credential.helper store
 ```
 then `git pull`
+
+## Custom Worktree
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+usage() {
+    cat <<'EOF'
+Usage: worktree <name> [-b <base-branch>] [-p <project-dir>]
+
+Create a new git worktree as a sibling directory of the repo root.
+
+Arguments:
+  name              Worktree and branch name
+
+Options:
+  -b <base-branch>  Base branch to create from (default: origin/main)
+  -p <project-dir>  Path to a git project (default: current directory)
+  -h, --help        Show this help message
+
+The worktree is created at ../<RepoName>-<name> with branch feat-<name>.
+
+Examples:
+  worktree experiment
+  worktree experiment -b origin/develop
+  worktree experiment -p ~/research/myrepo
+EOF
+    exit 1
+}
+
+# --- Parse arguments ---
+NAME=""
+BASE="origin/main"
+PROJECT_DIR=""
+
+while [[ $# -gt 0 ]]; do
+    case "$1" in
+        -b)
+            [[ $# -lt 2 ]] && { echo "Error: -b requires a branch name"; exit 1; }
+            BASE="$2"
+            shift 2
+            ;;
+        -p)
+            [[ $# -lt 2 ]] && { echo "Error: -p requires a directory path"; exit 1; }
+            PROJECT_DIR="$2"
+            shift 2
+            ;;
+        -h|--help)
+            usage
+            ;;
+        -*)
+            echo "Error: unknown option '$1'"
+            echo ""
+            usage
+            ;;
+        *)
+            if [[ -z "$NAME" ]]; then
+                NAME="$1"
+            else
+                echo "Error: unexpected argument '$1'"
+                echo ""
+                usage
+            fi
+            shift
+            ;;
+    esac
+done
+
+[[ -z "$NAME" ]] && usage
+
+# --- Resolve repo root ---
+if [[ -n "$PROJECT_DIR" ]]; then
+    REPO_ROOT="$(git -C "$PROJECT_DIR" rev-parse --show-toplevel 2>/dev/null)" || {
+        echo "Error: '$PROJECT_DIR' is not inside a git repository"
+        exit 1
+    }
+else
+    REPO_ROOT="$(git rev-parse --show-toplevel 2>/dev/null)" || {
+        echo "Error: current directory is not inside a git repository"
+        exit 1
+    }
+fi
+
+PROJECT_NAME="$(basename "$REPO_ROOT")"
+WORKTREE_DIR="$(dirname "$REPO_ROOT")/${PROJECT_NAME}-${NAME}"
+BRANCH="feat-${NAME}"
+
+if [[ -d "$WORKTREE_DIR" ]]; then
+    echo "Error: worktree already exists at $WORKTREE_DIR"
+    exit 1
+fi
+
+# --- Create worktree ---
+echo "Fetching from origin..."
+git -C "$REPO_ROOT" fetch origin
+
+echo ""
+echo "Creating worktree:"
+echo "  Project: $PROJECT_NAME"
+echo "  Path:    $WORKTREE_DIR"
+echo "  Branch:  $BRANCH"
+echo "  Base:    $BASE"
+echo ""
+
+git -C "$REPO_ROOT" worktree add -b "$BRANCH" "$WORKTREE_DIR" "$BASE"
+
+echo ""
+echo "Done. cd $WORKTREE_DIR to start working."
+```
+
+The script is ready at ~/.local/bin/worktree and already in your PATH (via ~/.local/bin/env sourced in your bashrc), so no bashrc changes are needed.                                                                                                                                           
+                                                                                                                                                    
+  Usage:                         
+```bash                                                                                                                                               
+# From inside any git repo — creates sibling worktree                                                                                           
+worktree experiment                                                                                                                               
+                                                                                                                                                
+# Specify a different base branch                                                                                                                 
+worktree experiment -b origin/develop                                                                                                             
+                                                                                                                                                    
+# Specify a different project (don't need to cd there)                                                                                            
+worktree experiment -p ~/research/unitree_rl_mjlab                                                                                                
+```
+                                                                                                                                                    
+What it does:
+- Resolves the repo root (from cwd or -p)
+- Errors if not a git repo
+- Fetches from origin
+- Creates worktree at ../<RepoName>-<name> with branch feat-<name> based on the given base (default origin/main)
+
+For example, running worktree experiment from this repo would create:
+- Path: ~/research/unitree_rl_mjlab-experiment
+- Branch: feat-experiment
+- Based on: origin/main
