@@ -12,3 +12,4 @@ sudo ip addr add 10.192.1.99/24 dev enp14s0
 
 Press `R1 + Down` to enter Developer Mode (purple system status indicator) from Zero-Torque mode after boot.
  
+Psaa: `123456` and uname: `guest`
